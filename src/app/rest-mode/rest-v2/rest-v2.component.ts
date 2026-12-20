@@ -11,6 +11,7 @@ import {
 import { CommonModule, DatePipe } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
+import { environment } from '../../../environments/environments';
 
 type IsoDatetime = string;
 
@@ -88,7 +89,7 @@ export class RestV2Component implements OnInit, OnDestroy {
   @Input() reloadIframes?: boolean;
   @Input() apiUrl?: string;
 
-  private readonly DEFAULT_API_URL = 'https://info.ff-wuerflach.at/api/einsatz.php';
+  private readonly DEFAULT_API_URL = environment.EINSATZ_API_URL;
   private readonly FAST_MS = 10_000;
   private readonly SLOW_MS = 10 * 60_000;
   private readonly TRANSITION_MS = 600;

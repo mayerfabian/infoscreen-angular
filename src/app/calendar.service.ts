@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, catchError, of } from 'rxjs';
+import { environment } from '../environments/environments';
 
 export interface CalendarApiResponse {
   ok: boolean;
@@ -25,7 +26,7 @@ export interface CalendarItem {
 @Injectable({ providedIn: 'root' })
 export class CalendarService {
   // <<< HIER auf deinen Endpoint umgestellt >>>
-  private url = 'https://info.ff-wuerflach.at/api/ics-json.php';
+  private url = environment.CALENDAR_API_URL;
 
   constructor(private http: HttpClient) {}
 

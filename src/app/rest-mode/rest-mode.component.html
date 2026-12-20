@@ -7,7 +7,7 @@
 
     <!-- Center: Titel & Uhr -->
     <div class="text-center flex-grow-1">
-      <div class="fw-bold text-white fs-2 lh-1">FF Würflach-Hettmannsdorf</div>
+      <div class="fw-bold text-white fs-2 lh-1">{{ organizationName }}</div>
       <div class="text-secondary d-flex justify-content-center gap-3 fs-4">
         <span class="fw-semibold"><i class="bi bi-clock"></i> {{ now() | date:'HH:mm:ss' }}</span>
         <span>{{ now() | date:'EEEE, dd.MM.yyyy' }}</span>

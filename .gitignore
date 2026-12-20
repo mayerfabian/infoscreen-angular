@@ -37,6 +37,19 @@ yarn-error.log
 testem.log
 /typings
 
+# Local secrets / deployment configuration
+src/environments/*.local.ts
+.php/
+/secure/
+.env
+.env.*
+!.env.example
+
+# Local scratch/export artifacts
+tmp_*.txt
+tmp_*.html
+*.zip
+
 # System files
 .DS_Store
 Thumbs.db

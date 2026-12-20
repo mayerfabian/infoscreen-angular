@@ -510,7 +510,7 @@ export class AlarmV2Component implements OnInit, OnChanges, AfterViewInit, OnDes
 
     const tileUrl = () => `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png?ts=${this.bust}`;
 
-    const houseUrl = `assets/ffwh.svg?ts=${this.bust}`;
+    const houseUrl = `assets/firehouse.svg?ts=${this.bust}`;
     const flameUrl = `assets/flame.svg?ts=${this.bust}`;
 
     const houseIcon = L.icon({
@@ -518,7 +518,7 @@ export class AlarmV2Component implements OnInit, OnChanges, AfterViewInit, OnDes
       iconSize: [45, 45],
       iconAnchor: [23, 18],
       tooltipAnchor: [0, -40],
-      className: 'ffwh-svg-icon'
+      className: 'firehouse-svg-icon'
     });
 
     const flameIcon = L.icon({

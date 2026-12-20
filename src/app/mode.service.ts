@@ -10,6 +10,7 @@ import {
   timer,
 } from 'rxjs';
 import type { Einsatz } from './models/lea.interfaces';
+import { environment } from '../environments/environments';
 
 export type ScreenMode = 'ruhe' | 'einsatz';
 type ManualOverride = 'none' | ScreenMode;
@@ -17,7 +18,7 @@ type ManualOverride = 'none' | ScreenMode;
 @Injectable({ providedIn: 'root' })
 export class ModeService {
   /** Datenquellen */
-  private readonly liveUrl = 'https://info.ff-wuerflach.at/lea.php';
+  private readonly liveUrl = environment.LEA_FEED_URL;
   private readonly mockUrl = 'assets/mock/lea-active.json';
 
   /** Aktuelle Quelle (live | mock) wird per Subject gesteuert */

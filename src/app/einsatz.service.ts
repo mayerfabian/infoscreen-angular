@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, catchError, of } from 'rxjs';
+import { environment } from '../environments/environments';
 
 export interface EinsatzAPI {
   m: string; // Meldung/Stichwort
@@ -26,7 +27,7 @@ export interface EinsatzKurz {
 
 @Injectable({ providedIn: 'root' })
 export class EinsatzService {
-  private base = 'https://infoscreen.florian10.info/OWS/wastlMobile/getEinsatzAktiv.ashx';
+  private base = environment.WASTL_API_URL;
 
   constructor(private http: HttpClient) {}
 
@@ -34,7 +35,7 @@ export class EinsatzService {
    * Holt aktive Einsätze eines Bezirks via JSONP.
    * Wichtig: KEIN 'callback=' in der URL mitgeben – http.jsonp() hängt den Callback selbst an.
    */
-  getAktiveEinsaetzeBezirk(bezirkId = 'bezirk_15') {
+  getAktiveEinsaetzeBezirk(bezirkId = environment.WASTL_BEZIRK_ID) {
     const url = `${this.base}?id=${encodeURIComponent(bezirkId)}`;
     return this.http.jsonp<{ target: string; Einsatz?: EinsatzAPI[] }>(url, 'callback').pipe(
       map(payload => {

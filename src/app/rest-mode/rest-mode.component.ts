@@ -18,6 +18,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { HeaderControlsComponent } from '../shared/header-controls/header-controls/header-controls.component';
 import { RestV1Component } from './rest-v1/rest-v1.component';
 import { RestV2Component } from './rest-v2/rest-v2.component';
+import { environment } from '../../environments/environments';
 
 type Variant = 'v1' | 'v2';
 
@@ -32,6 +33,8 @@ type Variant = 'v1' | 'v2';
 export class RestModeComponent implements OnInit, OnDestroy, OnChanges {
   /** Variante kann vom Parent (Infoscreen) gesetzt werden */
   @Input() variant?: Variant;
+
+  readonly organizationName = environment.ORGANIZATION_NAME;
 
   /** Uhrzeit im Header (tickt jede Sekunde) */
   now = signal(new Date());
@@ -128,7 +131,7 @@ export class RestModeComponent implements OnInit, OnDestroy, OnChanges {
 
   // UWZ-URL mit selten rotierendem Cachebuster
   get uwzUrl(): string {
-    return 'https://uwz.at/data/previews/AT_warning_today_all_desktop.png?cache=' + this.uwzTimestamp;
+    return `${environment.UWZ_WARNINGS_URL}?cache=${this.uwzTimestamp}`;
   }
 
   // sanftes Neuladen aller iFrames (nur falls in Unterkomponenten vorhanden)

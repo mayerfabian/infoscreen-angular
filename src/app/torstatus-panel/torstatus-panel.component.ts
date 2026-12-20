@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { NgIf, NgFor, DatePipe, NgClass } from '@angular/common';
 import { EinsatzService, EinsatzKurz } from '../einsatz.service';
+import { environment } from '../../environments/environments';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -26,7 +27,7 @@ export class TorstatusPanelComponent {
 
   private load() {
     this.loading = true;
-    this.es.getAktiveEinsaetzeBezirk('bezirk_15').subscribe(list => {
+    this.es.getAktiveEinsaetzeBezirk(environment.WASTL_BEZIRK_ID).subscribe(list => {
       const cutoff = Date.now() - WEEK_MS;
       this.einsaetze = (list || [])
         .filter(e => typeof e.ts === 'number' && e.ts >= cutoff)
